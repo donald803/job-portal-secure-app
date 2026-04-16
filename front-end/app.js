@@ -1,3 +1,15 @@
+/*
+Student Name: Donald Attu
+Student ID: 8991022
+Activity: Secure Client-Server Application
+File: app.js
+
+Description:
+Frontend JavaScript for handling user interactions,
+including login, job search, file upload, and admin checks.
+Communicates with backend API.
+*/
+
 const API_URL = "http://localhost:5000";
 
 // LOGIN
@@ -45,7 +57,12 @@ async function uploadFile() {
 
 // ADMIN
 async function checkAdmin() {
-    const res = await fetch(`${API_URL}/admin`);
+    const res = await fetch("http://localhost:5000/admin", {
+        headers: {
+            role: "admin"
+        }
+    });
+
     const data = await res.json();
     alert(data.message);
 }
